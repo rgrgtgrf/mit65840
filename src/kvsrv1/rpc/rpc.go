@@ -18,18 +18,22 @@ const (
 
 type Tversion uint64
 
+type GetArgs struct {
+    Key string
+    ClientId int64
+    Seq int64
+}
+
 type PutArgs struct {
-	Key     string
-	Value   string
-	Version Tversion
+    Key string
+    Value string
+    Version Tversion
+    ClientId int64
+    Seq int64
 }
 
 type PutReply struct {
 	Err Err
-}
-
-type GetArgs struct {
-	Key string
 }
 
 type GetReply struct {
